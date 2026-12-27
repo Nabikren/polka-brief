@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211f1e">
+<title>Полка · Как устроена утренняя сводка</title>
+<meta name="description" content="Демонстрация за 1 минуту 46 секунд. От таблицы магазина до сводки в Telegram.">
+<meta property="og:image" content="https://nabikren.github.io/polka-brief/poster.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#211f1e;color:#faf4e9;font:17px/1.4 system-ui, sans-serif}
+main{margin:auto;width:min(1100px,calc(100% - 36px),calc(155vh - 175px));min-width:min(100% - 36px,560px);padding:clamp(14px,4vh,44px) 0}
+header,footer,nav{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:22px}h1{margin:0;font-size:clamp(22px,3vw,31px);letter-spacing:-1px}
+span{color:#ff7958}
+small{font:16px Consolas,monospace;color:#d6cfc5}
+video{width:100%;aspect-ratio:16/9;display:block;background:#191716;outline:1px solid #49443e;border-radius:7px}
+nav{justify-content:start;margin:20px 0 24px;gap:10px 24px}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{padding:0;border:none;background:none;cursor:pointer;font-size:15px}
+a:hover,button:hover{color:#ff7958}
+footer{border-top:1px solid #49443e;padding:19px 0;font-size:16px}
+</style>
+<main>
+<header><h1><span>Полка</span> / Утренняя сводка</h1><small>01:46 · RU</small></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="polka.mp4" aria-label="Демонстрация Полки с голосовым комментарием"></video>
+<nav aria-label="Главы">
+<button data-t="0"><span>00:00</span> CSV</button>
+<button data-t="17"><span>00:17</span> Реклама</button>
+<button data-t="24"><span>00:24</span> Запасы</button>
+<button data-t="49"><span>00:49</span> Товары и история</button>
+<button data-t="70"><span>01:10</span> Groq</button>
+<button data-t="92"><span>01:32</span> Telegram</button>
+</nav>
+<footer><a href="./">Открыть демо ↗</a><a href="https://github.com/Nabikren/polka-brief">Исходный код на GitHub ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video');
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{player.currentTime=Number(button.dataset.t);player.play()})
+</script>
+</html>
