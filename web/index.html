@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Полка · Утренняя сводка</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #211f1e;
+      font:
+        18px "Segoe UI",
+        Arial;
+    }
+    :root {
+      --bg: #211f1e;
+      --fg: #f7f2e7;
+      --text: #d6cfc5;
+      --mute: #b5aca2;
+      --line: #49443e;
+      --accent: #ff7554;
+      --bar: #fc6240;
+      --btn: #f3e7d3;
+      --on: #23201d;
+      --stripe: #9f4935;
+      --after: #423d38;
+      --tag: #312f2c;
+    }
+    section {
+      background: var(--bg);
+      color: var(--fg);
+      padding: 0 44px;
+      max-width: 1060px;
+      margin: auto;
+      min-height: 600px;
+    }
+
+    header,
+    footer,
+    .flex,
+    .item,
+    .stats,
+    .dates,
+    .labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      height: 88px;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 31px Arial;
+      letter-spacing: -1.6px;
+    }
+    .logo svg {
+      color: var(--bar);
+    }
+    small,
+    .mono,
+    .dates,
+    .labels {
+      font: 15px Consolas;
+      color: var(--mute);
+    }
+    .mono {
+      letter-spacing: 1px;
+    }
+    .flex {
+      gap: 22px;
+    }
+    header button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg);
+      padding: 10px 15px;
+    }
+    button {
+      font: 600 16px "Segoe UI";
+      border: 0;
+      border-radius: 4px;
+    }
+    header .mono {
+      margin-left: 6px;
+      padding-left: 25px;
+      border-left: 1px solid var(--line);
+    }
+    .stats {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+    .stats b {
+      font: 600 23px "Segoe UI";
+      letter-spacing: -0.6px;
+      margin-right: 10px;
+    }
+    .stats small {
+      letter-spacing: 0.6px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 52% 48%;
+      margin: 32px 0;
+      height: 280px;
+    }
+    article {
+      padding-right: 40px;
+    }
+    aside {
+      border-left: 1px solid var(--line);
+      padding-left: 40px;
+    }
+    h2 {
+      font: 600 30px/1.2 "Segoe UI";
+      letter-spacing: -1px;
+      margin: 12px 0 17px;
+    }
+    .dates {
+      margin-bottom: 7px;
+    }
+    .dates span {
+      width: 30px;
+      text-align: center;
+    }
+    .dates,
+    .bar {
+      margin-inline: 0;
+    }
+    .bar {
+      margin: 0 15px;
+      height: 46px;
+      display: flex;
+      position: relative;
+    }
+    .bar:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--bg) 0 2px,
+        transparent 2px calc(100% / 6)
+      );
+    }
+    .bar i {
+      width: 25%;
+      background: var(--bar);
+    }
+    .bar strong {
+      width: 58.333%;
+      background: repeating-linear-gradient(
+        125deg,
+        var(--stripe) 0 2px,
+        transparent 2px 8px
+      );
+    }
+    .bar em {
+      flex: 1;
+      background: var(--after);
+      border-left: 5px solid var(--fg);
+    }
+    .labels {
+      margin-top: 10px;
+      color: var(--fg);
+      font-size: 16px;
+    }
+    .labels b,
+    .item b,
+    .dates b {
+      color: var(--accent);
+    }
+    p {
+      margin: 9px 0 0;
+      color: var(--text);
+      font: 17px/1.42 "Segoe UI";
+    }
+    article p {
+      margin-top: 20px;
+    }
+    .item {
+      margin-top: 16px;
+      font: 600 21px "Segoe UI";
+      letter-spacing: -0.4px;
+    }
+    .item b {
+      font: bold 19px Consolas;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 19px 0 0;
+    }
+    footer {
+      height: 91px;
+      border-top: 1px solid var(--line);
+    }
+    footer button {
+      background: var(--btn);
+      color: var(--on);
+      padding: 14px 22px;
+    }
+    footer span {
+      font-weight: 600;
+    }
+    footer small {
+      padding-left: 18px;
+    }
+    .dates b {
+      font-weight: bold;
+    }
+    .dates span.arrival {
+      color: var(--fg);
+    }
+    .dates span.arrival:after {
+      content: "↓";
+      position: absolute;
+    }
+    @media (max-width: 950px) {
+      section {
+        padding: 0 22px;
+      }
+      .stats small {
+        display: block;
+      }
+      main {
+        display: block;
+        height: auto;
+      }
+      article,
+      aside {
+        padding: 0;
+        border: 0;
+      }
+      aside {
+        margin: 30px 0;
+      }
+      .flex {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header,
+      .stats,
+      footer {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 14px;
+        padding: 18px 0;
+      }
+      header .mono {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      footer small {
+        display: block;
+        padding: 5px 0;
+      }
+      .stats div {
+        min-width: 40%;
+      }
+    }
+    main {
+      height: auto;
+    }
+    section {
+      padding-bottom: 24px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 16px;
+      margin: 16px 0;
+    }
+    input {
+      accent-color: var(--bar);
+      width: 36%;
+    }
+    output {
+      font: 16px Consolas;
+      color: var(--fg);
+    }
+    details {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--mute);
+    }
+    summary,
+    input,
+    button {
+      cursor: pointer;
+    }
+    details p {
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      text-align: right;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    footer {
+      height: auto;
+      min-height: 76px;
+    }
+    footer button {
+      padding: 11px 18px;
+    }
+    pre {
+      white-space: pre-wrap;
+      font: 17px/1.45 "Segoe UI";
+      background: var(--tag);
+      padding: 20px;
+    }
+    a {
+      color: inherit;
+    }
+    #stock {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stats b {
+      white-space: nowrap;
+    }
+    .item {
+      gap: 10px;
+    }
+    .item b {
+      white-space: nowrap;
+    }
+    small {
+      display: block;
+    }
+    footer small {
+      padding: 0;
+    }
+    button {
+      background: var(--tag);
+      color: var(--fg);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+    }
+    button:hover,
+    summary:hover {
+      color: var(--accent);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    #notice {
+      color: var(--accent);
+      margin: 12px 0;
+    }
+    #notice:empty {
+      display: none;
+    }
+    select {
+      font: 600 21px "Segoe UI";
+      color: var(--fg);
+      background: var(--bg);
+      border: none;
+      max-width: 100%;
+      margin-top: 14px;
+    }
+    td {
+      white-space: normal;
+      min-width: 88px;
+    }
+    td:first-child {
+      min-width: 200px;
+    }
+    .flex,
+    footer {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #messages {
+      padding-bottom: 45px;
+    }
+    summary {
+      padding: 5px 0;
+    }
+    header {
+      height: auto;
+      padding: 18px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    h2,
+    .item,
+    td,
+    pre {
+      overflow-wrap: anywhere;
+    }
+    #state {
+      color: var(--accent);
+    }
+    .item b {
+      white-space: normal;
+      text-align: right;
+    }
+    @media (max-width: 600px) {
+      article,
+      aside {
+        min-width: 0;
+      }
+      .stats div {
+        width: 45%;
+      }
+      footer {
+        padding: 15px 0;
+      }
+      .flex {
+        max-width: 100%;
+      }
+      label {
+        flex-wrap: wrap;
+      }
+      header .mono {
+        font-size: 13px;
+      }
+    }
+    footer .flex button {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+    .dates {
+      margin-top: 14px;
+    }
+    #send {
+      background: var(--btn);
+      color: var(--on);
+    }
+
+    #stats {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr 1.15fr 1fr;
+      height: auto;
+      padding: 23px 0;
+      gap: 0;
+    }
+    #stats div {
+      width: auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 6px;
+    }
+    #stats div + div {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(14px, 3vw, 38px);
+    }
+    #stats b {
+      font:
+        650 clamp(27px, 3.25vw, 36px)/1.15 "Segoe UI",
+        Arial;
+      letter-spacing: -1px;
+      margin: 0;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    #stats small {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font:
+        500 16px "Segoe UI",
+        Arial;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+    #stats svg {
+      color: var(--accent);
+      flex: none;
+    }
+    #help,
+    #skip,
+    #back {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 6px;
+    }
+    #help:hover,
+    #skip:hover,
+    #back:hover {
+      color: var(--accent);
+    }
+    #file {
+      overflow-wrap: anywhere;
+    }
+    #stock,
+    #ad,
+    #demand .signal {
+      font-size: 18px;
+      color: var(--text);
+    }
+    #stock strong,
+    #risk strong,
+    #ad strong,
+    #demand strong {
+      font-size: 21px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    #risk {
+      margin-top: 5px;
+      color: var(--text);
+    }
+    #action {
+      margin-top: 10px;
+    }
+    #risk:empty {
+      display: none;
+    }
+    #when,
+    #target {
+      font: bold 18px "Segoe UI";
+      color: var(--fg);
+    }
+    #adsSku {
+      margin-top: 0;
+    }
+    #campaign {
+      margin-top: 16px;
+    }
+    #forecast {
+      margin-top: 18px;
+    }
+    #summary {
+      color: var(--text);
+    }
+    #summary strong {
+      color: var(--fg);
+    }
+    html:has(#tour[open]) {
+      overflow: hidden;
+    }
+    body:has(#tour[open])::after {
+      content: "";
+      display: block;
+      height: 60vh;
+    }
+    #tour {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: hidden;
+      color: var(--fg);
+    }
+    #tour::backdrop {
+      background: transparent;
+    }
+    #spot {
+      position: absolute;
+      border-radius: 9px;
+      outline: 2px solid var(--accent);
+      box-shadow: 0 0 0 200vmax rgb(8 7 6 / 82%);
+      pointer-events: none;
+    }
+    #tip {
+      position: absolute;
+      background: #302c29;
+      border: 1px solid #62574e;
+      border-radius: 12px;
+      padding: 18px 23px 22px;
+      width: min(398px, calc(100% - 24px));
+      max-height: calc(100% - 24px);
+      overflow: auto;
+      box-shadow: 0 14px 45px #0006;
+    }
+    #step {
+      color: var(--accent);
+      font: bold 15px Consolas;
+      letter-spacing: 1px;
+    }
+    #skip {
+      font: 15px "Segoe UI";
+      padding: 4px 0;
+    }
+    #tourTitle {
+      font-size: 24px;
+      letter-spacing: -0.4px;
+      margin: 14px 0 8px;
+    }
+    #tourText {
+      font-size: 17px;
+      margin: 0 0 24px;
+    }
+    #next {
+      background: var(--btn);
+      color: var(--on);
+      padding: 11px 15px;
+    }
+    #next:hover {
+      background: #fff;
+    }
+    #tip button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #back:disabled {
+      visibility: hidden;
+    }
+    @media (max-width: 700px) {
+      #stats {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 20px;
+        padding: 18px 0;
+      }
+      #stats div:nth-child(3) {
+        border: 0;
+        padding: 0;
+      }
+      #stats small {
+        font-size: 14px;
+        gap: 5px;
+      }
+      #stats b {
+        font-size: clamp(21px, 6vw, 30px);
+      }
+      #file {
+        display: none;
+      }
+      #tip {
+        padding: 12px 16px 16px;
+      }
+      #tourTitle {
+        font-size: 21px;
+        margin-top: 8px;
+      }
+      #tourText {
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+      #next,
+      #skip,
+      #back {
+        font-size: 14px;
+      }
+      #tip .flex {
+        gap: 4px;
+      }
+      #next {
+        padding: 10px;
+      }
+      #help {
+        padding-left: 0;
+      }
+    }
+    @media (max-height: 500px) {
+      #tip {
+        padding: 10px 14px;
+      }
+      #tourTitle {
+        font-size: 19px;
+        margin: 4px 0;
+      }
+      #tourText {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+    }
+    #result:not(:empty) {padding: 13px 15px; border-left: 3px solid var(--accent); background: var(--tag); color:var(--fg)}
+  </style>
+  <section>
+    <header>
+      <div class="flex">
+        <div class="logo">
+          <svg width="34" height="32" viewBox="0 0 34 32" fill="currentColor">
+            <path
+              d="M0 2h7v16H0zm10 4h7v12h-7zm10-4 7-2 5 16-7 2zM0 21h34v4H0zm3 5h4v5H3zm24 0h4v5h-4z"
+            /></svg
+          >Полка
+        </div>
+        <span id="day" class="mono"></span>
+      </div>
+      <div class="flex">
+        <button id="help">?　Обучение</button><small id="file">shop.csv</small
+        ><button id="sample">Пример</button
+        ><button id="upload">↑ Загрузить CSV</button
+        ><input type="file" id="csv" accept=".csv" />
+      </div>
+    </header>
+    <div id="notice" role="alert"></div>
+    <div id="stats" class="stats"></div>
+    <main>
+      <article>
+        <div class="mono">01　/　ЗАПАСЫ</div>
+        <select aria-label="Товар для прогноза" id="sku"></select>
+        <div id="forecast">
+          <div class="dates" id="ticks"></div>
+          <div class="bar" id="bar"></div>
+          <div class="labels"><b id="cover"></b><span id="arrival"></span></div>
+          <label
+            >До поставки<input id="days" type="range" min="1" max="60" /><output
+              id="when"
+            ></output
+          ></label>
+        </div>
+        <p id="stock"></p>
+        <div id="risk"></div>
+        <p id="action"></p>
+        <details>
+          <summary>Как рассчитан дефицит?</summary>
+          <p id="math"></p>
+        </details>
+      </article>
+      <aside>
+        <div class="mono">02　/　РЕКЛАМА И СПРОС</div>
+        <div id="campaign">
+          <select id="adsSku" aria-label="Товар для проверки рекламы"></select>
+          <label
+            >Цель по ДРР<input id="goal" type="range" min="1" max="50" /><output
+              id="target"
+            ></output
+          ></label>
+          <p id="ad"></p>
+        </div>
+        <details>
+          <summary>Как рассчитаны расходы?</summary>
+          <p id="details"></p>
+        </details>
+        <hr />
+        <div id="demand"></div>
+      </aside>
+    </main>
+    <footer>
+      <div class="flex">
+        <button id="all">Все товары ↓</button
+        ><button id="reset">Сбросить сценарий</button>
+      </div>
+      <small id="state"></small><button id="generate">Сводка с Groq ↓</button>
+    </footer>
+    <details id="goods">
+      <summary id="count"></summary>
+      <div style="overflow: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th>Заказы</th>
+              <th>Выручка</th>
+              <th>Реклама</th>
+              <th>ДРР</th>
+              <th>Остаток</th>
+              <th>Сигналы</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Новые, повторные и снятые сигналы</summary>
+      <div id="history"></div>
+      <p>
+        Сравнение с сохранённым предыдущим днём или с предыдущими строками CSV.
+        Сценарии не меняют историю.
+      </p>
+    </details>
+    <div id="messages">
+      <div class="item">Сводка для Telegram</div>
+      <p id="mode"></p>
+      <pre id="summary"></pre>
+      <div class="flex" id="delivery">
+        <button id="save">Сохранить день</button
+        ><button id="copy">Скопировать</button
+        ><button id="send">Отправить в Telegram ↗</button>
+      </div>
+      <p id="result" role="status"></p>
+      <p>
+        <a href="/shop.csv" download>Скачать пример CSV</a> · Файлы сохраняются
+        локально по кнопке «Сохранить день».
+      </p>
+    </div>
+  </section>
+  <dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <div id="spot" aria-hidden="true"></div>
+    <div id="tip">
+      <div class="flex">
+        <span id="step"></span><button id="skip">Пропустить обучение</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="tourTitle"></h2>
+        <p id="tourText"></p>
+      </div>
+      <div class="flex">
+        <button id="back">← Назад</button
+        ><button autofocus id="next">Следующий шаг →</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="/ui.js"></script>
+</html>

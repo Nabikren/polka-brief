@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+reports/
+__pycache__/
+.venv/
+*.log
+
+site/
