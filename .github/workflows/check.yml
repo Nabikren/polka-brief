@@ -24,3 +24,19 @@ jobs:
           done
           grep -q 'Полка' "$RUNNER_TEMP/index.html"
           python3 -c 'import json, os; assert len(json.load(open(os.environ["RUNNER_TEMP"]+"/sample.json"))["rows"]) == 12'
+      - name: Проверить плеер и перемотку в Chrome
+        if: github.repository == 'Nabikren/polka-brief'
+        run: |
+          python3 -m pip install -q playwright==1.56.0
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel="chrome", args=["--mute-audio"])
+              page = browser.new_page()
+              page.goto("https://nabikren.github.io/polka-brief/video.html")
+              page.locator('[data-t="92"]').click()
+              page.wait_for_function('document.querySelector("video").currentTime > 92.5')
+              video = page.locator("video")
+              assert video.evaluate("v => !v.paused && v.duration > 105 && v.videoWidth === 1440")
+              browser.close()
+          PY

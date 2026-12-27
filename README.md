@@ -1,5 +1,7 @@
 # Полка
 
+[▶ Смотреть видео с озвучкой · 1:46](https://nabikren.github.io/polka-brief/video.html) · [Запасной плеер](https://cdn.jsdelivr.net/gh/Nabikren/polka-brief@0cd6fa3/polka.mp4)
+
 [Открыть демо](https://nabikren.github.io/polka-brief/) · [Скачать CSV](data/shop.csv) · [Бот для демонстрации доставки](https://t.me/polka_m_bot)
 
 В демо Python работает в браузере через Pyodide. CSV остаётся на устройстве. История сохраняется в этом браузере. Кнопка Telegram открывает выбор чата. В полной версии ниже Groq выбирает действия, а бот доставляет отчёт в настроенный чат. Бот работает на отправку, команды в чате не обрабатывает.
