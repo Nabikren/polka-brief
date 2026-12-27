@@ -1,0 +1,26 @@
+name: Проверка приложения и публичного демо
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Проверить публикацию GitHub Pages
+        if: github.repository == 'Nabikren/polka-brief'
+        run: |
+          base=https://nabikren.github.io/polka-brief
+          for file in index.html browser.js ui.js analysis_shop.py shop.csv sample.json; do
+            curl --retry 2 --max-time 15 -fsSL "$base/$file" -o "$RUNNER_TEMP/$file"
+            test -s "$RUNNER_TEMP/$file"
+          done
+          grep -q 'Полка' "$RUNNER_TEMP/index.html"
+          python3 -c 'import json, os; assert len(json.load(open(os.environ["RUNNER_TEMP"]+"/sample.json"))["rows"]) == 12'
