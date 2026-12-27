@@ -74,11 +74,11 @@ const links = {
     [
       {
         text: "Посмотреть видео · 1:46",
-        url: "https://nabikren.github.io/polka-brief/video.html",
+        url: "https://polka-brief-telegram.artful-aphid-6792.chatgpt.site/video",
       },
     ],
     [
-      { text: "Открыть демо", url: "https://nabikren.github.io/polka-brief/" },
+      { text: "Открыть демо", url: "https://polka-brief-telegram.artful-aphid-6792.chatgpt.site/" },
       { text: "Код на GitHub", url: "https://github.com/Nabikren/polka-brief" },
     ],
   ],

@@ -23,7 +23,7 @@ def build():
     page = page.replace("Сводка с Groq ↓", "К сводке ↓").replace("Отправить в Telegram ↗", "Поделиться в Telegram ↗")
     page = page.replace('<div id="notice"', '''<div style="padding:12px 0;line-height:1.6;color:var(--text);font-size:15px">
       Демо · CSV обрабатывается в браузере.
-      <a href="https://github.com/Nabikren/polka-brief">Версия с Groq и ботом на GitHub ↗</a>
+      <a href="https://github.com/Nabikren/polka-brief">Исходники на GitHub</a> · <a href="https://polka-brief-telegram.artful-aphid-6792.chatgpt.site/video">Видео 1:46</a> · <a href="https://t.me/polka_m_bot?start=demo">Бот</a>
     </div><div id="notice"''')
     (dest / "index.html").write_text(page, encoding="utf8")
 

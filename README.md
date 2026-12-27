@@ -1,8 +1,8 @@
 # Полка
 
-[▶ Смотреть видео с озвучкой · 1:46](https://nabikren.github.io/polka-brief/video.html) · [Запасной плеер](https://cdn.jsdelivr.net/gh/Nabikren/polka-brief@0cd6fa3/polka.mp4)
+[▶ Смотреть видео с озвучкой · 1:46](https://polka-brief-telegram.artful-aphid-6792.chatgpt.site/video)
 
-[Открыть демо](https://nabikren.github.io/polka-brief/) · [Скачать CSV](data/shop.csv) · [Получить сводку в Telegram](https://t.me/polka_m_bot?start=demo)
+[Открыть демо](https://polka-brief-telegram.artful-aphid-6792.chatgpt.site/) · [Скачать CSV](data/shop.csv) · [Получить сводку в Telegram](https://t.me/polka_m_bot?start=demo)
 
 **Быстрая проверка.** Откройте [@polka_m_bot](https://t.me/polka_m_bot?start=demo) и нажмите «Старт». Бот пришлёт готовую сводку по 12 учебным товарам в ваш личный чат. Команда `/how` объяснит расчёты, `/report` повторит сводку, `/help` покажет справку.
 
@@ -48,4 +48,4 @@
 
 ## Сборка демо
 
-Команда `python build_site.py` создаёт папку `site` для статического хостинга. Она содержит пример и код расчётов без настроек бота. Для проверки откройте локальный сервер `python -m http.server 8080 --bind 127.0.0.1 --directory site`. Для интерактивного пересчёта нужна загрузка Pyodide с jsDelivr.
+Команда `python build_site.py` создаёт папку `site` для статического хостинга. Она содержит пример и код расчётов без настроек бота. Для проверки откройте локальный сервер `python -m http.server 8080 --bind 127.0.0.1 --directory site`. Для интерактивного пересчёта нужна загрузка Pyodide с UNPKG.

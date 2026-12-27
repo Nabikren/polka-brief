@@ -1,6 +1,6 @@
 /* Public demo: calculations and saved days live only in this browser. */
 const demoEngine = (async () => {
-  const src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+  const src = "https://unpkg.com/pyodide@0.27.7/";
   const script = document.createElement("script");
   script.src = src + "pyodide.js";
   await new Promise((resolve, reject) => {
